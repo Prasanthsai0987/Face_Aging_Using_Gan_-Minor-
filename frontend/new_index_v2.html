@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Face Predictor | See the Future You</title>
+
+  <link rel="stylesheet" href="updated_nav_styles.css">
+  <link rel="stylesheet" href="new_styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    .site-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 15px 0;
+      color: #ffffff;
+      background: linear-gradient(to right, #1d3fd6, #5f86f2);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Centered Title -->
+  <!-- <header class="site-title">See the Future You</header> -->
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <!-- ☰ Menu Button (Top Left) -->
+    <div id="menu-button" class="menu-btn">☰</div>
+
+    <!-- Centered Title -->
+    <div class="navbar-title">See the Future You</div>
+
+    <!-- Top Right Navigation -->
+    <div class="top-nav">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#profile">Profile</a>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar (Hidden by default) -->
+  <div id="sidebar" class="sidebar hidden">
+    <ul>
+      <li>🔐 Sign In / Profile</li>
+      <li>📥 Downloads</li>
+      <li>💾 Saved Items</li>
+      <li>⚙️ Settings</li>
+      <li>🚪 Logout</li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="circle-container">
+      <div class="circle-image">
+        <img src="../images/ChatGPT Image Apr 10, 2025, 06_18_39 PM.png" alt="Child Ghibli">
+      </div>
+      <div class="circle-image">
+        <img src="../images/WhatsApp Image 2025-04-10 at 18.35.39.jpeg" alt="Young Ghibli">
+      </div>
+    </div>
+    <h1>Experience AI <span>Aging</span></h1>
+    <p>See how you might look in the future with cutting-edge GANs.</p>
+    <button id="startBtn">Try Now</button>
+  </section>
+
+  <!-- Feature Boxes -->
+  <section class="features" id="features">
+    <div class="feature-box">
+      <h2>🧠 AI-Powered Aging</h2>
+      <p>Realistic age transformation using GANs trained on diverse datasets.</p>
+    </div>
+    <div class="feature-box">
+      <h2>📷 Image-Based</h2>
+      <p>Just upload an image and get instant results — no extra inputs needed.</p>
+    </div>
+    <div class="feature-box">
+      <h2>🔐 Privacy-First</h2>
+      <p>We never store your image. It's processed and discarded instantly.</p>
+    </div>
+    <div class="feature-box">
+      <h2>🛠 Tech Stack</h2>
+      <p>Built with FastAPI, PyTorch, HTML5, CSS3, JavaScript and GANs.</p>
+    </div>
+  </section>
+
+  <!-- Upload Modal -->
+  <section class="upload-modal" id="uploadSection">
+    <div class="upload-form">
+      <h2>Enter Your Details</h2>
+<form id="uploadForm">
+        <input type="text" name="name" placeholder="Name" required />
+        <input type="number" name="email" placeholder="age" required />
+        
+        <button type="submit">Submit</button>
+</form>
+<script>
+document.getElementById('uploadForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent default form submission
+    // Redirect to backend index.html on submit
+    window.location.href = "../modelbackend/templates/index.html";
+});
+</script>
+    </div>
+  </section>
+
+  <!-- Profile Section -->
+  <section class="profile" id="profile">
+    <h2>My Profile</h2>
+    <div class="social-links">
+      <a href="https://github.com/Prasanthsai0987" target="_blank">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="https://instagram.com/yourusername" target="_blank">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+    </div>
+  </section>
+
+  <script src="updated_script.js"></script>
+</body>
+</html>

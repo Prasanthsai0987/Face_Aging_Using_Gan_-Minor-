@@ -1,0 +1,4 @@
+deepface==0.0.79
+opencv-python>=4.7.0
+numpy>=1.21.2
+tensorflow==2.12.0

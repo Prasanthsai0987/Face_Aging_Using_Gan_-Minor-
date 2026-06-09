@@ -1,0 +1,13 @@
+{
+  "image_size": 256,
+  "batch_size": 16,
+  "learning_rate": 0.0002,
+  "num_epochs": 50,
+  "device": "cuda",
+  "latent_dim": 100,
+  "dataset_paths": {
+    "kids": "dataset/kids",
+    "young": "dataset/young",
+    "old": "dataset/old"
+  }
+}

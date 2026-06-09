@@ -1,0 +1,86 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('https://image.slidesdocs.com/responsive-images/background/sci-fi-futuristic-green-glowing-powerpoint-background_c50fe1fec2__960_540.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+h2 {
+	color: #239dad;
+	margin-bottom: 20px;
+}
+
+.abc {
+	border-radius: 50%;
+	height: 70px;
+	width: 70px;
+	margin-bottom: 20px;
+}
+
+.input-group {
+	width: 100%;
+	margin-bottom: 16px;
+}
+
+.input-group__label {
+	display: block;
+	font-size: 16px;
+	color: #61677C;
+	margin-bottom: 5px;
+	text-align: center;
+}
+
+.input-group__input {
+	width: 90%;
+	padding: 12px;
+	border: none;
+	border-radius: 30px;
+	box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFF;
+	font-size: 16px;
+	text-align: center;
+	outline: none;
+}
+
+.button {
+	background-color: #1d3fd6;
+	color: #fff;
+	font-size: 18px;
+	font-weight: bold;
+	padding: 10px 20px;
+	border: none;
+	border-radius: 30px;
+	box-shadow: 3px 3px 5px #BABECC, -4px -4px 10px #FFF;
+	cursor: pointer;
+	margin-top: 10px;
+}
+
+.button:hover {
+	background-color: #0e2aa9;
+}

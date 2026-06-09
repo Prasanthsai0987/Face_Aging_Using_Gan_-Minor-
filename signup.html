@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="scifi-styles.css">
+  <title>Sign Up</title>
+</head>
+<body>
+  <div class="animated-bg">
+    <video autoplay muted loop playsinline class="background-video">
+      <source src="images/3dVideo.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+  <div class="form-container">
+    <form class="form" id="signupForm">
+      <img class="abc" src="/static/img.jpg" alt="User Icon" />
+      <h2>Create Account</h2>
+
+      <div class="input-group">
+        <label class="input-group__label">Email</label>
+        <input class="input-group__input" type="email" id="signupEmail" required placeholder="Enter your email">
+      </div>
+      <div class="input-group">
+        <label class="input-group__label">Password</label>
+        <input class="input-group__input" type="password" id="signupPassword" required placeholder="Enter password">
+      </div>
+      <div class="input-group">
+        <label class="input-group__label">Re-enter Password</label>
+        <input class="input-group__input" type="password" id="confirmPassword" required placeholder="Re-enter password">
+      </div>
+
+      <button class="button" type="submit">Sign Up</button>
+
+      <p style="margin-top: 10px;">
+        Already have an account?
+        <a href="login.html" style="color: #1d3fd6; font-weight: bold;">Login</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPassword").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPassword", password);
+
+      alert("Signup successful!");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

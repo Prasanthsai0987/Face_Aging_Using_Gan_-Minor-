@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="futuristic-styles.css">
+  <title>Login - 3D Background</title>
+</head>
+<body>
+  <div class="background">
+    <video autoplay muted loop playsinline class="background-video">
+      <source src="images/3dVideo.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="arrow arrow-left">➤</div>
+    <div class="arrow arrow-right">➤</div>
+  </div>
+
+  <form class="form" id="loginForm">
+    <img class="abc" src="/static/img.jpg" alt="User Icon" />
+    <h2>Face Aging</h2>
+
+    <div class="input-group">
+      <label class="input-group__label">Email</label>
+      <input class="input-group__input" type="email" id="loginEmail" required placeholder="Enter your email">
+    </div>
+    <div class="input-group">
+      <label class="input-group__label">Password</label>
+      <input class="input-group__input" type="password" id="loginPassword" required placeholder="Enter your password">
+    </div>
+
+    <button class="button" type="submit">Login</button>
+
+    <p style="margin-top: 10px;">
+      Don't have an account?
+      <a href="signup.html" style="color: #1d3fd6; font-weight: bold;">Sign Up</a>
+    </p>
+  </form>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Get and clean input
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      // Get stored values
+      const storedEmail = localStorage.getItem("userEmail");
+      const storedPassword = localStorage.getItem("userPassword");
+
+      // Compare after cleaning
+      if (email === storedEmail && password === storedPassword) {
+        alert("Login successful!");
+        window.location.href = "frontend/new_index_v2.html";
+      } else {
+        alert("Login failed. Don't have an account? Please sign up.");
+      }
+    });
+  </script>
+</body>
+</html>

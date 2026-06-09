@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Matching App</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            perspective: 1000px;
+            background: linear-gradient(to right, #fc466b, #3f5efb); /* fallback bg */
+        }
+
+        /* Animated background container */
+        .animated-background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .card {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ff0080, #7928ca);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            animation: float 10s infinite linear;
+            border-radius: 10px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate3d(-200px, -200px, 0) rotateX(0deg) rotateY(0deg);
+            }
+            100% {
+                transform: translate3d(100vw, 100vh, 300px) rotateX(360deg) rotateY(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            max-width: 500px;
+            margin: 100px auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            z-index: 1;
+        }
+
+        img {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        select, input[type="file"], button {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Animated cards in the background -->
+<div class="animated-background">
+    <!-- You can add more cards for a richer effect -->
+    <div class="card" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+    <div class="card" style="top: 30%; left: 50%; animation-delay: 2s;"></div>
+    <div class="card" style="top: 70%; left: 10%; animation-delay: 4s;"></div>
+    <div class="card" style="top: 50%; left: 80%; animation-delay: 6s;"></div>
+    <div class="card" style="top: 20%; left: 70%; animation-delay: 8s;"></div>
+</div>
+
+<!-- Foreground content -->
+<div class="container">
+    <h2>Upload a Child's Image</h2>
+    <form id="uploadForm" enctype="multipart/form-data">
+        <input type="file" name="file" required><br><br>
+        <select name="gender" required>
+          <option value="" disabled selected>Select Gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select><br><br>
+        <select name="age">
+            <option value="young">Young</option>
+            <option value="old">Old</option>
+        </select><br><br>
+        <button type="submit">Generate</button>
+    </form>
+
+    <h3>Generated Image:</h3>
+    <img id="resultImage" src="" style="display:none;" />
+</div>
+
+<script>
+    const form = document.getElementById('uploadForm');
+    const img = document.getElementById('resultImage');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert("Backend server is required to generate the image. Please run the backend server.");
+    });
+</script>
+
+</body>
+</html>
